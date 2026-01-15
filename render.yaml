@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: sku-sync-app
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: sku-sync-redis
+          property: connectionString
+
+  - type: redis
+    name: sku-sync-redis
+    plan: free
+    ipAllowList: [] # Allow internal connections only
